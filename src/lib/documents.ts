@@ -6,7 +6,7 @@ const party = (b: Brand) => b.legalName && b.legalName !== b.name ? `${b.legalNa
 const co = (b: Brand) => b.legalName || b.name;
 export interface Doc { key: string; version: string; title: string; body: string; hash: string }
 
-const V = "2026-11-draft1";
+const V = "2026-11-30";
 
 /** Statutory text of the disclosure required by CROA § 405(a), 15 U.S.C. § 1679c(a). Do not edit. */
 const CROA_DISCLOSURE = `Consumer Credit File Rights Under State and Federal Law
@@ -43,7 +43,20 @@ const usd = (cents: number) => `$${(cents / 100).toFixed(2)}`;
 
 export function contractDocs(b: Brand, cancelBy: string, priceCents = 0): Doc[] {
   const price = priceCents > 0
-    ? `1. Price. Starting is free: your account, the audit of your credit reports, the list of errors we find, and a preview of your dispute letters cost nothing. The total cost of these services is ${usd(priceCents)}, paid once, only after your dispute letters for your first round are complete and before you download them. That single payment also covers every letter we prepare for you in later rounds. There are no other fees, no subscription, and nothing is charged before your letters are complete. If we cannot deliver your completed letters after you pay, we will refund you in full.`
+    ? `1. Price. Starting is free: your account, the audit of your credit reports, the list of errors we find, and a preview of your dispute letters cost nothing. The total cost of these services is ${usd(priceCents)}, paid once, only after your dispute letters for your first round are complete and before you download them. That single payment also covers every letter we prepare for you in later rounds. There are no other fees, no subscription, and nothing is charged before your letters are complete.
+
+1A. Refunds. Your payment is for dispute letters that are already prepared for you, and it is earned when they are delivered. Results depend on you doing your part: approving your letters, mailing them on time, and recording what comes back. For that reason, refunds are available only as follows:
+   (a) If we cannot deliver your completed letters after you pay, we will refund you in full.
+   (b) Follow-Through Refund. If you complete all three dispute rounds exactly as instructed and none of the items you disputed is deleted or corrected, we will refund your payment in full. To qualify, every one of the following must be true, as shown by the activity record in your account:
+       1. You approved and mailed every letter prepared for you in each of the three rounds, by certified mail, within 10 days of the letter being ready, and entered each tracking number in your account.
+       2. You recorded every response from the credit bureaus and creditors in your account within 7 days of receiving it, and uploaded a new 3-bureau credit report whenever your account asked for one.
+       3. You mailed only the letters prepared in your account, without changing them after download, and you did not send other disputes about the same items during the three rounds.
+       4. You disputed only information you believed was inaccurate, incomplete, or unverifiable, and every statement you made was true.
+       5. You did not cancel the services before finishing the third round.
+       6. You asked for the refund in writing within 30 days after recording the results of your third round.
+   (c) No other refunds. We do not refund your payment because you did not use the letters, did not mail them, mailed them late, skipped a step, missed a deadline, stopped partway, changed your mind, or are unhappy with a result after a round you did not complete as instructed. This does not limit any refund right the law gives you that cannot be waived.
+   (d) This refund policy is not a promise of any result. See section 4.
+   If you dispute this charge with your bank or card issuer instead of asking us, we may give them your agreement and your account activity record.`
     : `1. Price. The total cost of these services is $0.00. There is no setup fee, no monthly fee, and no fee of any kind for the credit services. No payment is due now or later.`;
   return [
     doc("esign_consent", "Consent to Electronic Records and Signatures",

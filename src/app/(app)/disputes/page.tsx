@@ -48,7 +48,7 @@ export default async function Disputes({ searchParams }: { searchParams: Promise
 
         {store.needsPayment(c) && letters.some((l) => l.status === "draft") && (
           <div className="notice row between">
-            <span><strong>Your letters are ready to preview.</strong> Open any letter to see how it reads. Unlock all of them, every round, for {priceLabel(c.price_cents)}.</span>
+            <span><strong>Your letters are ready to preview.</strong> Open any letter to see how it reads. Unlock all of them, every round, for {priceLabel(c.price_cents)}.<br /><span className="small muted">One-time payment. Refundable only under the Follow-Through Refund in your agreement: finish all three rounds exactly as instructed. <Link href="/documents">Read it</Link></span></span>
             <form action={unlockLetters}><button className="btn accent" type="submit">Unlock for {priceLabel(c.price_cents)}</button></form>
           </div>
         )}
