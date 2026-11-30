@@ -22,6 +22,7 @@ export default function Terms() {
 
       <h2>2. Clients: your Credit Services Agreement comes first</h2>
       <p>If you use Leverage IQ to dispute information on your credit reports, the services, their price and your cancellation rights are set out in the Credit Services Agreement and disclosures you signed. They are always available on the Documents page of your account. If those documents and these terms conflict, your Credit Services Agreement controls.</p>
+      <p><strong>Refunds.</strong> The one-time payment for your letters is refundable only as stated in section 1A of your Credit Services Agreement: in full if we cannot deliver your completed letters, or under the Follow-Through Refund if you complete all three rounds exactly as instructed and none of your disputed items is deleted or corrected. Eligibility is decided from your account&apos;s activity record. We do not refund because steps were skipped, letters weren&apos;t mailed or were mailed late, responses weren&apos;t recorded, or the services were stopped partway.</p>
       <p>You have the right to dispute inaccurate information with the credit bureaus yourself at no cost. Nothing in these terms limits any right you have under the Credit Repair Organizations Act or any other law that cannot be waived.</p>
 
       <h2>3. What we do and don't do</h2>
