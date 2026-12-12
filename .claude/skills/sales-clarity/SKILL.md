@@ -43,6 +43,32 @@ A roadside fruit stand with a cardboard sign that says "Strawberries so sweet yo
 
 So the time goes into the words: the specific problem, the specific outcome, the specific price. Design comes second. A plain creative with a sharp message beats a polished one that says nothing.
 
+## Tell their story, not yours
+
+Customers don't care how you started or what your mission statement says. Nike had a great founder story, two guys selling shoes out of a car trunk, and didn't use it for "Just Do It." They showed an 80-year-old retired construction worker who runs 17 miles every morning, jogging across the Golden Gate Bridge. No pitch, nothing about Nike. Everyone watching thought: if he can do that, what's my excuse?
+
+Nike didn't tell their story. They told the viewer's.
+
+- Go through every ad and cut each line that's about us. Put the customer in its place.
+- People don't buy the brand. They buy the version of themselves the brand promises.
+- For Leverage IQ, the hero is the business owner who walks into a lender's office already knowing what's on their report, or the person who stops being collected from and starts handling it. Not us, not the platform's features.
+
+## Sell the need, not the feature
+
+Five things people need most right now. Find which ones the product truly delivers; that's the real reason someone buys. Sell that, not the feature list.
+
+1. **Time.** Everyone's drowning. Give back even an hour a day and they'll pay for it.
+2. **Clarity.** Ten options, zero direction. Show the one path forward and you've already sold them.
+3. **Status.** Feeling important, recognized, ahead of peers. Most premium products sell this.
+4. **Certainty.** Nothing feels stable. Whoever can promise an outcome and back it up wins.
+5. **Connection.** People are isolated. Community, relationships and teams are what they're starving for.
+
+For Leverage IQ:
+- **Clarity is the main one.** "Here's exactly what's wrong, what to dispute first, and what to do next."
+- **Time is next.** No researching templates or laws; the letters are written for you.
+- **Certainty, within the rules.** We can't promise credit outcomes, so the certainty we sell is certainty about the *process*: you'll know exactly what's on all three reports, every letter goes out in the right order, and no deadline gets missed. Never promise deletions, scores or approvals.
+- **Status and connection** belong to the operator offer and the Skool community: being the tax pro who can solve credit and funding, and being in a room of people doing the same work.
+
 ## Applying it to Leverage IQ
 
 The structure still has to stay inside the credit repair rules. Being clear includes being honest:
@@ -72,5 +98,7 @@ Example, operator:
 - [ ] Is the offer in this order: problem, outcome, price, reason to act now?
 - [ ] Would the right person say yes and the wrong person clearly see it's not for them?
 - [ ] Is any line trying to talk someone into it rather than making things clear? Cut it.
+- [ ] Is any line about us rather than the customer? Rewrite it around them.
+- [ ] Which of the five needs (time, clarity, status, certainty, connection) is it selling? Name it.
 - [ ] Is anything explained *after* the offer? Strengthen the offer instead.
 - [ ] Are the claims true, with no results, scores, approvals, invented deadlines or discounts promised to chase a deal?
