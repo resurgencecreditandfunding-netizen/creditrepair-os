@@ -44,3 +44,18 @@ About 70 words: a calm, confident read fits without rushing.
 
 **On-camera version (about 45 s), same link with `utm_content=camera`:**
 > Tax pros. Your clients are about to get their refunds, and a lot of them are going to apply for business funding and get denied because of their credit. You already have their trust, their financials and their tax return. What you don't have is a way to fix the credit standing between them and that funding. So I built one, and it runs under your brand. Your client uploads their credit report. The platform audits all three bureaus and writes the dispute letters, in the right order, with the compliance paperwork built in. Your team never writes a letter. When their scores improve, they move into funding, and you share in it. I recorded the full demo so you can see exactly how it works. Tap the link and watch it.
+
+## Ads, December 2026 (`ads-dec-2026/`)
+
+Three concepts from the organic posts. Full copy, headlines and tracking links are in `AD-ANGLES.md`.
+
+| Concept | A list reel | C screen recording | D static |
+|---|---|---|---|
+| 1 Fundable | `liq-ad-fundable_list-onclip-9x16.mp4` | `liq-ad-fundable_screen-9x16.mp4` | `liq-ad-1d-4x5.png` |
+| 2 Collections | `liq-ad-collections_list-onclip-9x16.mp4` | `liq-ad-collections_screen-9x16.mp4` | `liq-ad-2d-4x5.png` |
+| 3 One Path | `liq-ad-onepath_list-onclip-9x16.mp4` | `liq-ad-onepath_screen-9x16.mp4` | `liq-ad-3d-4x5.png` |
+
+- `*_list-9x16.mp4` (no "onclip") are the same list reels on the plain brand background.
+- The list reels have no audio. Add a track from Meta's Sound Collection before running them.
+- B (on camera) is filmed separately.
+- Source: `source/video.html` (`?spec=<name>`, `&bg=none` for a transparent overlay), `source/ads.html`, and the render scripts next to them.
