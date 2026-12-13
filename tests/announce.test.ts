@@ -22,13 +22,15 @@ describe("screenshot announcement", () => {
     expect(announce.announcementFor(seq.SAMPLE_CTX).body).toMatch(/\/start\/sign/);
   });
 
-  it("goes once to each person without a report, and skips people who opted out", async () => {
+  it("goes once to each direct client without a report, skipping opt-outs and operators' clients", async () => {
     const a = store.createClient({ ...base, name: "Ana Diaz", email: "ana@example.com" });
     const b = store.createClient({ ...base, name: "Ben Ross", email: "ben@example.com" });
     const { db } = await import("@/lib/db");
     db().prepare("UPDATE clients SET reminders_off = 1 WHERE id = ?").run(b);
+    const o = store.createClient({ ...base, name: "Cara Operator", email: "cara@example.com" });
+    db().prepare("UPDATE clients SET tenant_id = 'tenant_other' WHERE id = ?").run(o);
     const ids = announce.announceAudience().map((c) => c.id);
-    expect(ids).toContain(a); expect(ids).not.toContain(b);
+    expect(ids).toContain(a); expect(ids).not.toContain(b); expect(ids).not.toContain(o);
     const r = await announce.sendAnnouncement();
     expect(r.failed).toBe(0);
     expect(sent.some((m) => JSON.stringify(m.to).includes("ana@example.com"))).toBe(true);

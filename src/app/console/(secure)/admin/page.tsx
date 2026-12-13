@@ -70,7 +70,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
           return (
             <div className="card" style={{ marginBottom: 16 }}>
               <h2>Announce: upload from your phone</h2>
-              <p className="small">One email (and a text to anyone opted in, between noon and 8pm Eastern) telling everyone who hasn't uploaded a report that they can now upload screenshots from their phone. Sent once per person; pressing again only reaches people added since.</p>
+              <p className="small">One email (and a text to anyone opted in, between noon and 8pm Eastern) telling your direct Leverage IQ clients who haven't uploaded a report (not operators' clients) that they can now upload screenshots from their phone. Sent once per person; pressing again only reaches people added since.</p>
               <p className="small"><strong>{waiting}</strong> waiting · <strong>{sent}</strong> already sent</p>
               <details style={{ marginBottom: 10 }}><summary className="small">Preview the email</summary>
                 <p className="small"><strong>{m.subject}</strong></p>

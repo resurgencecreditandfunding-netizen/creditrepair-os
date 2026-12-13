@@ -9,6 +9,8 @@ import { oneClickUrl } from "./unsubscribe";
 type Row = Record<string, any>;
 /** The key this announcement is recorded under, so nobody gets it twice. */
 export const ANNOUNCE_KEY = "announce_screenshots";
+/** Owner's instruction: direct Leverage IQ clients only, not operators' clients, until further notice. */
+export const ANNOUNCE_TENANTS = ["tenant_default"];
 
 /** The one-time note telling people they can upload their report as phone screenshots. */
 export function announcementFor(x: Ctx): Email {
@@ -37,8 +39,9 @@ To come back any time: go to ${x.loginUrl} and enter this email address. There's
 export function announceAudience(): Row[] {
   const rows = db().prepare(
     `SELECT * FROM clients WHERE status = 'active' AND reminders_off = 0
+       AND tenant_id IN (${ANNOUNCE_TENANTS.map(() => "?").join(",")})
        AND id NOT IN (SELECT client_id FROM sequence_sends WHERE seq = ?)`,
-  ).all(ANNOUNCE_KEY) as Row[];
+  ).all(...ANNOUNCE_TENANTS, ANNOUNCE_KEY) as Row[];
   return rows.filter((c) => !getReports(c.id).length && ((c.email && validEmail(c.email)) || (c.sms_opt_in_at && c.phone)));
 }
 
