@@ -299,3 +299,10 @@ export async function saveDirectPrice(f: FormData) {
   try { (await import("@/lib/paywall")).setDirectPrice(op, Number(s(f, "price").replace(/[$,\s]/g, ""))); } catch (e) { back("/console/admin", "error", message(e)); }
   back("/console/admin", "ok", "Price saved. It applies to people who sign up from now on; anyone who already signed keeps the price in their agreement.");
 }
+
+export async function sendScreenshotAnnouncement() {
+  const op = await requireOperator();
+  if (!ops.isPlatform(op)) back("/console", "error", "Only the platform owner can do this.");
+  const r = await (await import("@/lib/announce")).sendAnnouncement();
+  back("/console/admin", r.skipped ? "error" : "ok", r.skipped ? `Not sent: ${r.skipped}.` : `Sent the screenshot update to ${r.sent} of ${r.eligible} people${r.failed ? `, ${r.failed} failed (see Latest activity)` : ""}.`);
+}

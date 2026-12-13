@@ -101,7 +101,7 @@ export function dueStep(c: Row, nowMs: number): { seq: Sequence; step: number } 
 }
 
 /** Where replies go: a person, never the no-reply sender. */
-const replyToFor = (company: Row) => (company.id === "tenant_default" ? process.env.CONTACT_EMAIL || "support@leverageiq100.com" : company.notify_email || null);
+export const replyToFor = (company: Row) => (company.id === "tenant_default" ? process.env.CONTACT_EMAIL || "support@leverageiq100.com" : company.notify_email || null);
 
 /** The no-pressure welcome, sent the moment someone registers. Returns true when it went out. */
 export async function sendWelcome(clientId: string, nowMs = Date.now()) {
