@@ -1,12 +1,10 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { parseReportFile } from "@/lib/ai";
 import * as ops from "@/lib/console";
 import { endOpSession, requireOperator, startOpSession } from "@/lib/opsession";
 import * as store from "@/lib/store";
 import { Outcome } from "@/lib/types";
-import { validateReport } from "@/lib/validate";
 
 const s = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const back = (path: string, kind: "error" | "ok", msg: string): never => redirect(`${path}?${kind}=${encodeURIComponent(msg)}`);
@@ -51,10 +49,7 @@ export async function opUploadReport(f: FormData) {
   if (!(file instanceof File) || !file.size) back(path, "error", "Choose a file first.");
   const upload = file as File;
   try {
-    const report = /\.json$/i.test(upload.name)
-      ? validateReport(JSON.parse(await upload.text()))
-      : await parseReportFile({ name: upload.name, type: upload.type, bytes: Buffer.from(await upload.arrayBuffer()) });
-    store.saveReport(clientId, report, actor(op));
+    store.saveReport(clientId, await (await import("@/lib/uploads")).readUploadedReport(clientId, actor(op), upload), actor(op));
   } catch (e) { back(path, "error", message(e)); }
   const n = store.currentFindings(clientId).length;
   back(path, "ok", `Report saved and checked: ${n} possible error${n === 1 ? "" : "s"} found. The client reviews them in their account.`);

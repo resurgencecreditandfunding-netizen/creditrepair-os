@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { SOURCE_COOKIE } from "@/lib/attribution";
-import { parseReportFile, rewordLetter } from "@/lib/ai";
+import { rewordLetter } from "@/lib/ai";
 import { sampleReport, simulateRefresh } from "@/lib/sample";
 import { currentClient, endSession, requestMeta, requireClient, startSession } from "@/lib/session";
 import { goodStanding } from "@/lib/billing";
@@ -12,7 +12,6 @@ import * as freeze from "@/lib/freeze";
 import * as notify from "@/lib/notify";
 import * as store from "@/lib/store";
 import { ItemType, Outcome } from "@/lib/types";
-import { validateReport } from "@/lib/validate";
 
 const s = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const back = (path: string, kind: "error" | "ok", msg: string): never => redirect(`${path}?${kind}=${encodeURIComponent(msg)}`);
@@ -77,10 +76,7 @@ export async function uploadReport(f: FormData) {
   if (!(file instanceof File) || !file.size) back("/report", "error", "Choose a file first.");
   const upload = file as File;
   try {
-    const report = /\.json$/i.test(upload.name)
-      ? validateReport(JSON.parse(await upload.text()))
-      : await parseReportFile({ name: upload.name, type: upload.type, bytes: Buffer.from(await upload.arrayBuffer()) });
-    store.saveReport(c.id, report);
+    store.saveReport(c.id, await (await import("@/lib/uploads")).readUploadedReport(c.id, "consumer", upload));
   } catch (e) { back("/report", "error", message(e)); }
   const fresh = store.getClient(c.id)!;
   const n = store.currentFindings(c.id).length, accounts = store.getReports(c.id).at(-1)!.accounts.length;

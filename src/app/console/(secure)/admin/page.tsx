@@ -13,6 +13,7 @@ import { emailConfigured, explainSendError, smsConfigured } from "@/lib/notify";
 import { capiOn, recentEvents } from "@/lib/meta";
 import { sequenceStats, welcomeCount } from "@/lib/sequences";
 import { demoStats } from "@/lib/demo";
+import { uploadStats } from "@/lib/uploads";
 
 const SUB: Record<string, [string, string]> = {
   active: ["Paying", "dark"], trialing: ["Trial", ""], past_due: ["Payment overdue", "accent"], pending: ["Signed up, not paid", "accent"],
@@ -213,6 +214,30 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
             )}
             <p className="fine" style={{ margin: "10px 0 0" }}>"Uploaded after" counts people who clicked the link and later uploaded a report. Your partner's own affiliate dashboard is the record of commissions earned.</p>
           </div>
+          {(() => {
+            const u = uploadStats();
+            return (
+              <div className="card">
+                <h2>Report uploads, last 30 days</h2>
+                <table>
+                  <thead><tr><th>Tries</th><th>People</th><th>Saved</th><th>Failed</th></tr></thead>
+                  <tbody><tr><td>{u.attempts}</td><td>{u.people}</td><td>{u.saved}</td><td>{u.failed}</td></tr></tbody>
+                </table>
+                {u.failures.length > 0 && (
+                  <div className="tablewrap" style={{ marginTop: 10 }}>
+                    <table>
+                      <thead><tr><th>When</th><th>Client</th><th>File</th><th>Reason</th></tr></thead>
+                      <tbody>{u.failures.map((f, i) => (
+                        <tr key={i}><td className="small">{fmt(f.at.slice(0, 10))}</td><td className="small"><Link href={`/console/clients/${f.clientId}`}>{f.name}</Link></td>
+                          <td className="small">{f.type}, {f.kb} KB</td><td className="small">{f.error}</td></tr>
+                      ))}</tbody>
+                    </table>
+                  </div>
+                )}
+                <p className="fine" style={{ margin: "10px 0 0" }}>Tracked from this update on. A try with no "saved" or "failed" means the upload was cut off part way. You also get an email when an upload fails.</p>
+              </div>
+            );
+          })()}
           <div className="card">
             <h2>Latest activity</h2>
             <div style={{ maxHeight: 300, overflowY: "auto" }}>

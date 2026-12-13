@@ -28,12 +28,16 @@ export function journey(client: Row) {
   const toMail = letters.filter((l) => l.status === "attested").length;
   const due = letters.filter((l) => l.status === "mailed").map((l) => l.due_at as string).sort()[0];
   const waiting = !canServe(client);
+  // Opening the partner link is not the same as having a report, so it never marks the step done.
+  const opened = log.find((e) => e.action === "monitoring_link_opened"); // newest first
 
   const raw: (Omit<Step, "status"> & { done: boolean; skip?: boolean })[] = [
     { key: "account", title: "Create your account", detail: "You're in.", done: true },
     { key: "sign", title: "Sign your agreement", detail: "Free service, cancel any time.", done: !!client.signed_at },
-    { key: "monitor", title: "Get your 3-bureau report", detail: "Sign up with a credit monitoring service so you can download all three bureaus. Our partner offers a 7-day trial for $1.",
-      done: reports.length > 0 || log.some((e) => e.action === "monitoring_link_opened"), href: "/report", cta: "Get my report" },
+    { key: "monitor", title: "Get your 3-bureau report", detail: opened && !reports.length
+        ? `You opened the report link on ${fmt(opened.at.slice(0, 10))}. Once your report is ready, download it and upload it in the next step.`
+        : "Sign up with a credit monitoring service so you can download all three bureaus. Our partner offers a 7-day trial for $1.",
+      done: reports.length > 0, href: "/report", cta: "Get my report" },
     { key: "upload", title: "Upload your report", detail: "Save the full report as a PDF and upload it. We audit it automatically.", done: reports.length > 0, href: "/report", cta: "Upload report" },
     { key: "review", title: "Review your report", detail: "Check what we found. Mark anything accurate, and tell us about anything else that is wrong.",
       done: !!client.report_reviewed_at, href: "/report", cta: "Review report" },

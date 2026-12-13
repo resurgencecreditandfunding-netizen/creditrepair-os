@@ -110,6 +110,25 @@ export async function clientSigned(clientId: string) {
   } catch (e) { console.error("[alerts]", e); }
 }
 
+/** Tells whoever looks after the client that a report upload failed, so someone can help right away. */
+export async function uploadFailed(clientId: string, file: { file: string; type: string; kb: number }, error: string) {
+  try {
+    const c = db().prepare("SELECT * FROM clients WHERE id = ?").get(clientId) as Row;
+    if (!c) return;
+    const link = site() ? `${site()}/console/clients/${c.id}` : "";
+    await deliver(recipientsForClient(c), {
+      subject: `Report upload failed: ${c.name}`,
+      text: [
+        `${c.name} tried to upload their credit report and it did not go through.`, "",
+        `File: ${file.file} (${file.type}, ${file.kb} KB)`, `Reason: ${error.slice(0, 300)}`,
+        `Email: ${c.email}`, `Phone: ${c.phone || "not given"}`, "",
+        "Reach out and help them get it in while they're still motivated.", link ? `Open their file: ${link}` : "",
+      ].join("\n"),
+      sms: `${PRODUCT}: report upload failed for ${c.name}.${link ? ` ${link}` : ""}`,
+    }, clientId);
+  } catch (e) { console.error("[alerts]", e); }
+}
+
 /** Tells the owner when a company signs up for the platform or starts paying. */
 export async function operatorEvent(tenantId: string, kind: "registered" | "subscribed") {
   try {
