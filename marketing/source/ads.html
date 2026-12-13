@@ -16,6 +16,7 @@
   li::before { content: "✓"; width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-size: 26px; font-weight: 900; }
   .foot { position: absolute; left: 70px; right: 70px; bottom: 60px; display: flex; justify-content: space-between; align-items: center; }
   .cta { background: var(--accent); color: #fff; font-weight: 800; font-size: 36px; padding: 22px 36px; border-radius: 14px; }
+  .fine { position: absolute; left: 70px; right: 70px; bottom: 26px; font-size: 19px; color: #a1a1aa; line-height: 1.35; }
   .price { font-size: 26px; color: #d4d4d8; font-weight: 600; text-align: right; line-height: 1.35; }
 </style></head>
 <body>
@@ -29,11 +30,13 @@
 const ADS = {
   "1d": { h: `Every lender checks your credit. <em>Check it first.</em>`, img: "audit2x.png", fx: 0.42, fy: 0.42, z: 1.45, items: ["All 3 reports, side by side", "What looks wrong, and why", "Your dispute letters, written"] },
   "2d": { h: `Same collection. <em>Three different stories.</em>`, img: "audit2x.png", fx: 0.30, fy: 0.30, z: 1.75, items: ["Compare all 3 bureaus", "Dispute what doesn't match", "Letters written for you"] },
+  "4d": { h: `Credit repair shouldn't be <em>a monthly bill.</em>`, img: "disputes2x.png", fx: 0, fy: 0.12, z: 1.2, items: ["Read every letter before it's mailed", "Every dispute round included", "$37 once. Not every month"], fine: "Credit report sold separately: 7-day trial for $1, then the provider's monthly price unless you cancel. No result is guaranteed." },
   "3d": { h: `Stop guessing <em>which letter to send.</em>`, img: "letter2x.png", fx: 0.40, fy: 0.22, z: 1.15, items: ["It finds the errors", "It picks the order", "It writes the letters"] },
 };
 const a = ADS[new URLSearchParams(location.search).get("ad") || "1d"];
 document.getElementById("h").innerHTML = a.h;
 const img = document.getElementById("img"), v = document.getElementById("v"), l = document.getElementById("l");
+if (a.fine) { document.body.insertAdjacentHTML("beforeend", `<p class="fine">${a.fine}</p>`); document.querySelector(".foot").style.bottom = "100px"; }
 l.innerHTML = a.items.map((i) => `<li>${i}</li>`).join("");
 img.src = `assets/${a.img}`;
 window.ready = img.decode().then(() => document.fonts.ready).then(() => {

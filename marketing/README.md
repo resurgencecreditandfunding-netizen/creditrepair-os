@@ -54,8 +54,9 @@ Three concepts from the organic posts. Full copy, headlines and tracking links a
 | 1 Fundable | `liq-ad-fundable_list-onclip-9x16.mp4` | `liq-ad-fundable_screen-9x16.mp4` | `liq-ad-1d-4x5.png` |
 | 2 Collections | `liq-ad-collections_list-onclip-9x16.mp4` | `liq-ad-collections_screen-9x16.mp4` | `liq-ad-2d-4x5.png` |
 | 3 One Path | `liq-ad-onepath_list-onclip-9x16.mp4` | `liq-ad-onepath_screen-9x16.mp4` | `liq-ad-3d-4x5.png` |
+| 4 Don't pay monthly | `liq-ad-nomonthly_list-9x16.mp4` (clip to come) | `liq-ad-nomonthly_screen-9x16.mp4` | `liq-ad-4d-4x5.png` |
 
 - `*_list-9x16.mp4` (no "onclip") are the same list reels on the plain brand background.
 - The list reels have no audio. Add a track from Meta's Sound Collection before running them.
-- B (on camera) is filmed separately.
+- B (on camera) is filmed separately. Scripts: `ON-CAMERA-SCRIPTS.md` (1B to 3B) and `CONCEPT-4.md` (4B, plus the Concept 4 copy and links).
 - Source: `source/video.html` (`?spec=<name>`, `&bg=none` for a transparent overlay), `source/ads.html`, and the render scripts next to them.
