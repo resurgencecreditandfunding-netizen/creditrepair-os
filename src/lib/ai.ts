@@ -126,6 +126,28 @@ export async function parseReportFile(file: { name: string; type: string; bytes:
   return { ...report, source: `${isPdf ? "PDF" : "saved page"} (read by AI)` };
 }
 
+export const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"] as const;
+export type ImageType = (typeof IMAGE_TYPES)[number];
+
+/**
+ * Reads a credit report from phone screenshots, in the order they were taken.
+ * Screenshots usually overlap, so the same account can appear on two of them; it is one account.
+ */
+export async function parseReportImages(images: { mime: ImageType; bytes: Buffer }[]): Promise<CreditReport> {
+  if (!aiEnabled()) throw new Error("Report reading is not switched on yet. The platform needs an AI key before reports can be uploaded.");
+  const out = await ask(`${TRANSCRIBE}
+These are screenshots of one credit report, in order from top to bottom. Consecutive screenshots often overlap:
+an account, inquiry or personal detail shown on two screenshots is one entry, not two.`, [
+    ...images.map((i): Anthropic.Beta.BetaContentBlockParam => ({ type: "image", source: { type: "base64", media_type: i.mime, data: i.bytes.toString("base64") } })),
+    { type: "text", text: `Transcribe this credit report from these ${images.length} screenshot${images.length === 1 ? "" : "s"}.` },
+  ]);
+  if (!out) throw new Error("The screenshots could not be read. Make sure each one is clear and not cropped, then try again.");
+  let parsed: unknown;
+  try { parsed = JSON.parse(out.slice(out.indexOf("{"), out.lastIndexOf("}") + 1)); }
+  catch { throw new Error("The screenshots could not be read. Make sure each one is clear and not cropped, then try again."); }
+  return { ...validateReport(parsed), source: `${images.length} screenshot${images.length === 1 ? "" : "s"} (read by AI)` };
+}
+
 // ---------- bureau responses ----------
 export type ReadOutcome = "deleted" | "corrected" | "verified";
 export interface ResponseReading {

@@ -92,6 +92,31 @@ Example, consumer:
 Example, operator:
 > Your tax clients get denied funding because of their credit, and that business goes to someone else. Leverage IQ runs credit repair under your brand, and your clients do the legwork. $197 a month. Every client you can't help this season is revenue you hand to a competitor.
 
+## Show how easy it is (every Leverage IQ piece)
+
+Every consumer ad, post, email, script and page shows how easy the process is. Ease is the "time" need made visible, and it answers the unspoken objection "this sounds like work."
+
+- **Name the steps in plain words:** screenshot your credit report on your phone, upload the screenshots, see what looks wrong and why, approve the letters written for you. On a computer it's one PDF.
+- **Show it, don't describe it.** Use the real phone screens: the screenshot, the upload button, the findings, the letter.
+- **Don't oversell the ease.** The person still needs a 3-bureau report from a monitoring service, which is sold separately. Say so wherever the price appears. They also still approve, print and mail the letters.
+
+## What stronger credit can mean (outcomes without claims)
+
+Help people picture why it matters, as general facts about credit, never as what Leverage IQ will do for them.
+
+- **Allowed, framed as "can":** lower interest rates; car and home loans on better terms; more business funding options; lower deposits on utilities and phones.
+- **Label it as general:** add a line like "General examples. Every lender decides for itself."
+- **Keep it separate from the product claim.** "Stronger credit can mean lower rates" is fine. "Leverage IQ gets you lower rates" is not.
+- **No numbers:** no scores, point gains, dollar savings or approval odds.
+
+## Works with the sound off
+
+Most people watch ads muted. Every video has to make complete sense with no one speaking and no sound:
+
+- The on-screen text carries the whole message: the problem, the steps, the price, the call to action.
+- On-camera videos get burned-in captions.
+- Voiceover is optional and only repeats what's on screen.
+
 ## Checklist before shipping any copy
 
 - [ ] Does it say what it solves, who it's for, and what it costs?
@@ -102,3 +127,6 @@ Example, operator:
 - [ ] Which of the five needs (time, clarity, status, certainty, connection) is it selling? Name it.
 - [ ] Is anything explained *after* the offer? Strengthen the offer instead.
 - [ ] Are the claims true, with no results, scores, approvals, invented deadlines or discounts promised to chase a deal?
+- [ ] Leverage IQ consumer pieces: does it show how easy it is (screenshot, upload, see what's wrong), and say the report is sold separately?
+- [ ] Any picture of what good credit can mean is framed as "can," labeled as general, and kept apart from what the product does.
+- [ ] Videos: does it make complete sense with the sound off?

@@ -114,19 +114,33 @@ export default async function Report({ searchParams }: { searchParams: Promise<{
           ) : <p className="small muted">Download a report that shows all three bureaus from your credit monitoring service, or get your free reports at annualcreditreport.com.</p>}
 
           <h2 style={{ marginTop: 20 }}>{report ? "Upload it" : "Step 2. Upload it here"}</h2>
-          <ol className="small muted" style={{ margin: "0 0 12px", paddingLeft: 18 }}>
-            <li>Open the full 3-bureau report in your monitoring account.</li>
-            <li>Save it as a PDF (Print, then "Save as PDF"), or save the page as HTML.</li>
-            <li>Upload that file below. It is read automatically and audited in about a minute.</li>
-          </ol>
+          <div className="grid g2" style={{ marginBottom: 12 }}>
+            <div>
+              <div className="label">On a phone</div>
+              <ol className="small muted" style={{ margin: "4px 0 0", paddingLeft: 18 }}>
+                <li>Open your full 3-bureau report in your monitoring app or website.</li>
+                <li>Take screenshots from the top to the bottom. It's fine if they overlap.</li>
+                <li>Tap the button below and select all the screenshots at once (up to 40).</li>
+              </ol>
+            </div>
+            <div>
+              <div className="label">On a computer</div>
+              <ol className="small muted" style={{ margin: "4px 0 0", paddingLeft: 18 }}>
+                <li>Open the full 3-bureau report in your monitoring account.</li>
+                <li>Save it as a PDF (Print, then "Save as PDF").</li>
+                <li>Upload that one file below.</li>
+              </ol>
+            </div>
+          </div>
+          <p className="small muted" style={{ margin: "0 0 12px" }}>It is read automatically and audited in about a minute.</p>
           <div className="row">
             <form action={uploadReport} className="row">
-              <input type="file" name="file" accept=".pdf,.html,.htm,.json,application/pdf,text/html" required aria-label="Credit report file" />
-              <SubmitButton pending="Reading your report… this can take a minute">Upload report</SubmitButton>
+              <input type="file" name="file" multiple accept=".pdf,.html,.htm,.json,application/pdf,text/html,image/png,image/jpeg,image/webp" required aria-label="Credit report file or screenshots" />
+              <SubmitButton pending="Reading your report… this can take a minute or two">Upload report</SubmitButton>
             </form>
             {store.DEMO && <form action={loadSample}><button className="btn" type="submit">Load demo report</button></form>}
           </div>
-          {!aiEnabled() && <p className="small" style={{ margin: "10px 0 0", color: "var(--accent-dark)" }}>Report reading is not switched on yet, so PDF and HTML uploads will be refused.</p>}
+          {!aiEnabled() && <p className="small" style={{ margin: "10px 0 0", color: "var(--accent-dark)" }}>Report reading is not switched on yet, so PDF, HTML and screenshot uploads will be refused.</p>}
         </div>
 
         {report?.source.includes("read by AI") && (

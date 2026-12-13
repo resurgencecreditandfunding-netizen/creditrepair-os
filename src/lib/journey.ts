@@ -38,7 +38,7 @@ export function journey(client: Row) {
         ? `You opened the report link on ${fmt(opened.at.slice(0, 10))}. Once your report is ready, download it and upload it in the next step.`
         : "Sign up with a credit monitoring service so you can download all three bureaus. Our partner offers a 7-day trial for $1.",
       done: reports.length > 0, href: "/report", cta: "Get my report" },
-    { key: "upload", title: "Upload your report", detail: "Save the full report as a PDF and upload it. We audit it automatically.", done: reports.length > 0, href: "/report", cta: "Upload report" },
+    { key: "upload", title: "Upload your report", detail: "Upload screenshots from your phone, or the full report as a PDF. We audit it automatically.", done: reports.length > 0, href: "/report", cta: "Upload report" },
     { key: "review", title: "Review your report", detail: "Check what we found. Mark anything accurate, and tell us about anything else that is wrong.",
       done: !!client.report_reviewed_at, href: "/report", cta: "Review report" },
     { key: "freeze", title: "Freeze the secondary bureaus", detail: `Free freezes at ${freezes.total} smaller reporting companies before disputing. ${freezes.addressed} of ${freezes.total} done.`,

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { compCompany, editCompany, opFundingHandled, runRemindersNow, saveDirectPrice, signOutOperator, suspendCompany } from "@/app/console/actions";
+import { compCompany, editCompany, opFundingHandled, runRemindersNow, sendScreenshotAnnouncement, saveDirectPrice, signOutOperator, suspendCompany } from "@/app/console/actions";
 import { ConsoleBar, Flash } from "@/components/ui";
 import { businessOverview } from "@/lib/admin";
 import { billingConfigured, PLAN_MONTHLY } from "@/lib/billing";
@@ -14,6 +14,8 @@ import { capiOn, recentEvents } from "@/lib/meta";
 import { sequenceStats, welcomeCount } from "@/lib/sequences";
 import { demoStats } from "@/lib/demo";
 import { uploadStats } from "@/lib/uploads";
+import { announceAudience, announcementFor, announceSentCount } from "@/lib/announce";
+import { SAMPLE_CTX } from "@/lib/sequences";
 
 const SUB: Record<string, [string, string]> = {
   active: ["Paying", "dark"], trialing: ["Trial", ""], past_due: ["Payment overdue", "accent"], pending: ["Signed up, not paid", "accent"],
@@ -61,6 +63,24 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
           <span>Client reminders and follow-up emails run every hour between noon and 8pm Eastern.</span>
           <button className="btn link" type="submit">Run reminders now</button>
         </form>
+
+        {(() => {
+          const waiting = announceAudience().length, sent = announceSentCount(), m = announcementFor({ ...SAMPLE_CTX, signed: true });
+          if (!waiting && !sent) return null;
+          return (
+            <div className="card" style={{ marginBottom: 16 }}>
+              <h2>Announce: upload from your phone</h2>
+              <p className="small">One email (and a text to anyone opted in, between noon and 8pm Eastern) telling your direct Leverage IQ clients who haven't uploaded a report (not operators' clients) that they can now upload screenshots from their phone. Sent once per person; pressing again only reaches people added since.</p>
+              <p className="small"><strong>{waiting}</strong> waiting · <strong>{sent}</strong> already sent</p>
+              <details style={{ marginBottom: 10 }}><summary className="small">Preview the email</summary>
+                <p className="small"><strong>{m.subject}</strong></p>
+                <pre className="small" style={{ whiteSpace: "pre-wrap" }}>{m.body}</pre>
+              </details>
+              {waiting > 0 && <form action={sendScreenshotAnnouncement}><button className="btn" type="submit">Send to {waiting} {waiting === 1 ? "person" : "people"} now</button></form>}
+              <p className="fine" style={{ margin: "10px 0 0" }}>Upload a screenshot report yourself first to make sure reading works, then send.</p>
+            </div>
+          );
+        })()}
 
         <h2>Revenue</h2>
         <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
