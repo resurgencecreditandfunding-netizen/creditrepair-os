@@ -72,11 +72,10 @@ export async function demoRefresh() {
 
 export async function uploadReport(f: FormData) {
   const c = await requireClient();
-  const file = f.get("file");
-  if (!(file instanceof File) || !file.size) back("/report", "error", "Choose a file first.");
-  const upload = file as File;
+  const files = f.getAll("file").filter((x): x is File => x instanceof File && x.size > 0);
+  if (!files.length) back("/report", "error", "Choose a file first.");
   try {
-    store.saveReport(c.id, await (await import("@/lib/uploads")).readUploadedReport(c.id, "consumer", upload));
+    store.saveReport(c.id, await (await import("@/lib/uploads")).readUploadedReport(c.id, "consumer", files));
   } catch (e) { back("/report", "error", message(e)); }
   const fresh = store.getClient(c.id)!;
   const n = store.currentFindings(c.id).length, accounts = store.getReports(c.id).at(-1)!.accounts.length;

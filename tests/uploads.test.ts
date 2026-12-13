@@ -42,3 +42,19 @@ describe("the report step", () => {
     expect(step.detail).toMatch(/You opened the report link on/);
   });
 });
+
+describe("screenshot uploads", () => {
+  const png = (name: string, kb = 10) => new File([new Uint8Array(kb * 1024)], name, { type: "image/png" });
+  it("accepts a set of screenshots and records them as one try", async () => {
+    await expect(uploads.readUploadedReport(id, "consumer", [png("a.png"), png("b.png"), png("c.png")])).rejects.toThrow(/not switched on/);
+    const attempt = JSON.parse(store.getLog(id)[1].detail);
+    expect(attempt).toMatchObject({ file: "a.png +2 more", type: "3 images", kb: 30 });
+  });
+  it("explains HEIC photos, too many screenshots and mixed uploads", async () => {
+    expect(uploads.checkImages([new File(["x"], "IMG_1.HEIC", { type: "image/heic" })])).toMatch(/HEIC/);
+    expect(uploads.checkImages(Array.from({ length: uploads.MAX_IMAGES + 1 }, (_, i) => png(`${i}.png`, 1)))).toMatch(/up to 40/);
+    expect(uploads.checkImages([png("big.png", 6 * 1024)])).toMatch(/over 5 MB/);
+    expect(uploads.checkImages([png("ok.png")])).toBeNull();
+    await expect(uploads.readUploadedReport(id, "consumer", [png("a.png"), new File(["%PDF"], "r.pdf", { type: "application/pdf" })])).rejects.toThrow(/not both/);
+  });
+});

@@ -45,11 +45,10 @@ export async function opPrepareLetters(f: FormData) {
 }
 export async function opUploadReport(f: FormData) {
   const { op, clientId, path } = await guard(f);
-  const file = f.get("file");
-  if (!(file instanceof File) || !file.size) back(path, "error", "Choose a file first.");
-  const upload = file as File;
+  const files = f.getAll("file").filter((x): x is File => x instanceof File && x.size > 0);
+  if (!files.length) back(path, "error", "Choose a file first.");
   try {
-    store.saveReport(clientId, await (await import("@/lib/uploads")).readUploadedReport(clientId, actor(op), upload), actor(op));
+    store.saveReport(clientId, await (await import("@/lib/uploads")).readUploadedReport(clientId, actor(op), files), actor(op));
   } catch (e) { back(path, "error", message(e)); }
   const n = store.currentFindings(clientId).length;
   back(path, "ok", `Report saved and checked: ${n} possible error${n === 1 ? "" : "s"} found. The client reviews them in their account.`);

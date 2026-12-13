@@ -85,7 +85,7 @@ export default async function Client({ params, searchParams }: { params: Promise
             </div>
             <form action={opUploadReport} className="row" style={{ marginTop: 14 }}>
               <Client />
-              <input type="file" name="file" required aria-label="Credit report file" accept=".pdf,.html,.htm,.json" />
+              <input type="file" name="file" multiple required aria-label="Credit report file or screenshots" accept=".pdf,.html,.htm,.json,image/png,image/jpeg,image/webp" />
               {c.signed_at ? <SubmitButton className="btn" pending="Reading the report…">Upload report</SubmitButton> : <button className="btn" type="submit" disabled>Upload report</button>}
             </form>
             <p className="fine" style={{ margin: "8px 0 0" }}>{latest ? `Latest report: ${fmt(latest.pulledAt)} (${latest.source}), ${reports.length} on file.` : "No report on file."}</p>

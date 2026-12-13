@@ -145,8 +145,8 @@ ${x.monitorUrl}
 ${TRIAL_TERMS}
 
 ` : ""}Then:
-1. ${x.monitorUrl ? "Open your full 3-bureau report in your new account" : "Open your full 3-bureau report in your credit monitoring account"} and save it as a PDF (Print, then "Save as PDF").
-2. Upload it here: ${x.link("/report")}
+1. ${x.monitorUrl ? "Open your full 3-bureau report in your new account" : "Open your full 3-bureau report in your credit monitoring account"}. On a phone, take screenshots from top to bottom. On a computer, save it as a PDF (Print, then "Save as PDF").
+2. Upload the screenshots or the PDF here: ${x.link("/report")}
 
 About 10 minutes, start to finish. Within a minute of uploading, you'll see every possible error we find, with the law behind each one.
 
@@ -174,8 +174,9 @@ ${x.monitorUrl ? `No report yet? The 7-day trial is still $1: ${x.monitorUrl}
 You haven't uploaded your report yet, so I want to make sure nothing is in the way.
 
 - No monitoring account? ${x.monitorUrl ? `Start a 7-day trial for $1 here: ${x.monitorUrl}. ` : ""}You can also use your free reports from annualcreditreport.com.
-- Not sure how to save it? Open the full report, choose Print, then "Save as PDF."
-- Upload says it can't read the file? Save it as a PDF and try again.
+- On your phone? Screenshot the full report from top to bottom and upload all the screenshots at once.
+- On a computer? Open the full report, choose Print, then "Save as PDF."
+- Upload says it can't read the file? Try the other way: screenshots instead of a PDF, or a PDF instead of screenshots.
 
 Once it's in, you're one review away from your dispute letters: ${x.link("/report")}${x.monitorUrl ? `
 
